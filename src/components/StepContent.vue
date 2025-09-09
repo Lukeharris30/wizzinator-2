@@ -6,7 +6,7 @@ const props = defineProps({
 })
 </script>
 <template>
-    <div v-show="props.currentStep === props.stepNumber" :key="props.stepNumber" class="step-content">
+    <div v-show="props.currentStep === props.stepNumber" :key="props.stepNumber" class="step-content flex justify-center align-center ">
         <slot>
         </slot>
     </div>

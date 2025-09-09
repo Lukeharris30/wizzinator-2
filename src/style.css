@@ -1,3 +1,4 @@
+@import "tailwindcss";
 
 body {
   font-family: "Roboto", sans-serif;
@@ -6,4 +7,34 @@ body {
   font-style: normal;
   font-variation-settings:
     "wdth" 100;
+}
+.slide-enter-active, .slide-leave-active{
+	transition: all 1s ease;
+}
+.slide-leave-active {
+	position: absolute;
+	display: none;
+}
+.slide-enter-from {
+	transform: translateX(40px);
+	opacity: 0;
+}
+.slide-leave-to {
+	transform: translateX(40px);
+	opacity: 0;
+}
+.slideback-enter-active, .slideback-leave-active{
+	transition: all 1s ease;
+}
+.slideback-leave-active {
+	position: absolute;
+	display: none;
+}
+.slideback-enter-from {
+	transform: translateX(-40px);
+	opacity: 0;
+}
+.slideback-leave-to {
+	transform: translateX(-40px);
+	opacity: 0;
 }

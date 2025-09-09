@@ -1,108 +1,71 @@
 <script setup lang="ts">
-	import { ref, onMounted, watch, nextTick} from "vue"
-	import Mountain from './components/Mountain.vue'
-	import Road from './components/Road.vue'
-	import RidePicker from "./components/RidePicker.vue";
-	const currentStep = ref(1);
-	const goingUp = ref(true)
-	function nextStep() {
-		if(currentStep.value < steps.value){
-			goingUp.value = true 
-			currentStep.value ++;	
-		}
-	}
-	function previousStep() {
-		if(currentStep.value > 1){
-			goingUp.value = false 
-			currentStep.value --
-		}
-	}
-	const steps = ref(0)
-	onMounted(() => {
-		steps.value = document.querySelectorAll('.step-content').length
-	})
-	const udh = ref(false)
-	const mountainOrRoad = ref('Road')
-	const OnexorTwox = ref('')
+import { ref, onMounted, watch, nextTick } from "vue"
+import Mountain from './components/Mountain.vue'
+import Road from './components/Road.vue'
+import RidePicker from "./components/RidePicker.vue";
 
-	watch(mountainOrRoad, async (old, newv) => {
-		await nextTick()
-		steps.value = document.querySelectorAll('.step-content').length
-		currentStep.value = 1
-		console.log(steps.value)
-	})
+const currentStep = ref(1);
+const goingUp = ref(true)
+function nextStep() {
+	if (currentStep.value < steps.value) {
+		goingUp.value = true
+		currentStep.value++;
+	}
+}
+function previousStep() {
+	if (currentStep.value > 1) {
+		goingUp.value = false
+		currentStep.value--
+	}
+}
+const steps = ref(0)
+onMounted(() => {
+	steps.value = document.querySelectorAll('.step-content').length
+})
+const udh = ref(false)
+const mountainOrRoad = ref('Road')
+const OnexorTwox = ref('')
+
+watch(mountainOrRoad, async (old, newv) => {
+	await nextTick()
+	steps.value = document.querySelectorAll('.step-content').length
+	currentStep.value = 1
+	console.log(steps.value)
+})
 </script>
 
 <template>
-  <div>
-	<RidePicker v-model:mountain-or-road="mountainOrRoad"/>
-	<section class="wizzard-body">
-		<div class="button-group">
-			<Mountain v-if="mountainOrRoad === 'Mountain'" :steps="steps" :going-up="goingUp" :current-step="currentStep" v-model:udh="udh"></Mountain>
-			<Road v-if="mountainOrRoad === 'Road'" :steps="steps" :going-up="goingUp" :currentStep="currentStep" v-model:OnexorTwox="OnexorTwox"></Road>
-		   	<TransitionGroup name="fade">
-				<button key="prev" class="prev" v-show="currentStep > 1" @click="previousStep">&#x2190;</button>
-				<button key="next" class="next" v-show="currentStep < steps" @click="nextStep">&#x2192;</button>
-			</TransitionGroup>
-		</div>
-	</section>
-	<!-- <pre>
+	<div>
+		<RidePicker v-model:mountain-or-road="mountainOrRoad" />
+		<section class=" min-h-screen">
+			<div class="flex flex-col m-auto w-3/4 justify-around align-center h-dvh" >
+				<component :is="mountainOrRoad  === 'Road' ? Road : Mountain" :steps="steps" :going-up="goingUp" :currentStep="currentStep"/>
+				<div class="flex flex-row justify-between">
+					<TransitionGroup enter-from-class="opacity-0" leave-to-class="opacity-100" enter-active-class="ease-linear duration-300" leave-active-class="ease-liner duration-300">
+					<button key="prev" class="prev text-2xl  hover:bg-sky-700 opacity-100 " v-show="currentStep > 1"
+						@click="previousStep">&#x2190;</button>
+					<button key="next" class="next text-2xl px-8 opacity-100 bg-sky-100 justify-self-end" v-show="currentStep < steps"
+						@click="nextStep">&#x2192;</button>
+					</TransitionGroup>
+				</div>
+			</div>
+		</section>
+		<!-- <pre>
 		udh{{udh}}
 		oneBy? {{OnexorTwox }}
 	</pre> -->
-  </div>
+	</div>
 </template>
-
-<style >
-
-section {
-	margin: auto;
-	text-align: center;
-	width: 40vw;
-}	
-.wizzard-body{
-	height: 100vh;
-	display: flex;
-	align-items: center;
-}	
-.step-content{
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	min-height: 200px;
-	flex-direction: column;
+<style>
+.next {
+	margin-left: auto;
 }
-.button-group {
-	position: relative;
-	width: 100%;
-	button {
-		position: absolute;
-		width: 40px;
-		background: transparent;
-		padding: 4px 10px;
-	}
-	button.next {
-		position: absolute;
-		right: 0;
-	}
-	button.prev {
-		left: 0;
-	}
-}
-.fadestep-enter-active, .fadestep-leave-active{
-	transition: all .4s ease;
-}
-.fadestep-enter-from{
-	background: #fff;
-	color: black;
-}
-.fadestep-leave-to{
-	background: #e51937;
-	color: #fff;
+.prev {
+	margin-right: auto;
 }
 
 .fade-enter-active, .fade-leave-active{
-	transition: all .4s ease;
+	transition: all .9s ease;
 }
 .fade-leave-active{
 	position: absolute;
@@ -113,62 +76,6 @@ section {
 .fade-leave-to{
 	opacity: 0;
 }
-.slide-enter-active, .slide-leave-active{
-	transition: all 1s ease;
-}
-.slide-leave-active {
-	position: absolute;
-	display: none;
-}
-.slide-enter-from {
-	transform: translateX(40px);
-	opacity: 0;
-}
-.slide-leave-to {
-	transform: translateX(40px);
-	opacity: 0;
-}
-.slideback-enter-active, .slideback-leave-active{
-	transition: all 1s ease;
-}
-.slideback-leave-active {
-	position: absolute;
-	display: none;
-}
-.slideback-enter-from {
-	transform: translateX(-40px);
-	opacity: 0;
-}
-.slideback-leave-to {
-	transform: translateX(-40px);
-	opacity: 0;
-}
-.steps-container {
-	width: 100%;
-	display: flex;
-	flex-direction: row;
-	justify-content: space-between;
-}
-.steps {
-      width: 30px;
-      height: 30px;
-      border: 1px solid black;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-}
-.selected {
-	    background: #e51937;
-		color: #fff;
-}
-.steps:has(~ .selected){
-	background: #e51937;
-	color: #fff;
-	&::after{
-		content:'';
-	
-	}
-}
 
 </style>
+
